@@ -1,0 +1,22 @@
+cat > .gitignore << 'EOF'
+# Flutter/Dart
+.dart_tool/
+.packages
+.pub-cache/
+build/
+coverage/
+# iOS/macOS
+ios/Flutter/.last_build_id
+ios/Pods/
+ios/Podfile.lock
+macos/Pods/
+macos/Podfile.lock
+# Android
+**/local.properties
+# VS Code / IntelliJ
+.vscode/
+.idea/
+# Env / secrets
+*.env
+.env*
+EOF
