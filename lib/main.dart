@@ -4,9 +4,15 @@ void main() {
   runApp(const MyApp());
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
 
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  int selectedIndex = 0;
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -18,12 +24,19 @@ class MyApp extends StatelessWidget {
         ),
       ),
       home: Scaffold(
-        appBar: AppBar(title: Text('Peachy'), centerTitle: true),
+        appBar: (AppBar(title: Text("Peachy"))),
         bottomNavigationBar: NavigationBar(
           destinations: [
-            NavigationDestination(icon: Icon(Icons.home), label: 'home'),
-            NavigationDestination(icon: Icon(Icons.person), label: 'Profile')
+            NavigationDestination(icon: Icon(Icons.camera), label: "Snap"),
+            NavigationDestination(icon: Icon(Icons.group), label: "Groups"),
           ],
+
+          onDestinationSelected: (int value) {
+            setState(() {
+              selectedIndex = value;
+            });
+          },
+          selectedIndex: selectedIndex,
         ),
       ),
     );
